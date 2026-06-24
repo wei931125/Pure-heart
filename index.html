@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心淨</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #efe4da;
+            --text: #472b22;
+            --muted: #6f4335;
+            --frame-dark: #3b231b;
+            --radius: 28px;
+            --max-width: 980px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+            line-height: 1.9;
+            letter-spacing: 0.01em;
+        }
+
+        .page {
+            width: min(100%, calc(var(--max-width) + 48px));
+            margin: 0 auto;
+            padding: 32px 24px 56px;
+        }
+
+        .hero {
+            display: grid;
+            gap: 28px;
+            justify-items: center;
+            text-align: center;
+        }
+
+        .painting-frame {
+            display: inline-block;
+            padding: 28px;
+            background-color: #fffcf8;
+            border: 15px solid var(--frame-dark);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+                inset 0 8px 16px rgba(0, 0, 0, 0.08),
+                0 32px 60px rgba(30, 20, 18, 0.22);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .painting-frame:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+                inset 0 8px 20px rgba(0, 0, 0, 0.11),
+                0 40px 72px rgba(30, 20, 18, 0.28);
+        }
+
+        .hero img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-title {
+            margin: 0;
+            font-family: "PMingLiU", "MingLiU", "Songti SC", serif;
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            letter-spacing: 0.18em;
+            font-weight: 700;
+            color: #5a271f;
+        }
+
+        .hero-subtitle {
+            margin: 0;
+            font-size: 1.05rem;
+            color: #7c553b;
+        }
+
+        .info-panel {
+            margin-top: 38px;
+            padding: 28px 32px;
+            border-radius: var(--radius);
+            background: rgba(240, 233, 227, 0.96);
+            box-shadow: 0 18px 36px rgba(30, 20, 18, 0.1);
+        }
+
+        .info-panel h2,
+        .analysis h2,
+        .summary h2 {
+            margin: 0 0 18px;
+            font-size: clamp(1.55rem, 2.7vw, 1.9rem);
+            letter-spacing: 0.08em;
+            color: #5a2d22;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #3d3027;
+        }
+
+        .info-table td {
+            padding: 14px 0;
+            vertical-align: top;
+            border: none;
+        }
+
+        .info-table td:first-child {
+            width: 38%;
+            font-weight: 700;
+            color: #5b4d40;
+        }
+
+        .info-table td:last-child {
+            color: #4c3f35;
+        }
+
+        .analysis {
+            margin-top: 36px;
+            display: grid;
+            gap: 30px;
+        }
+
+        .analysis-block {
+            padding: 28px 28px 24px;
+            border-radius: var(--radius);
+            background: rgba(240, 233, 227, 0.96);
+            box-shadow: 0 18px 35px rgba(30, 20, 18, 0.08);
+        }
+
+        .analysis-block .tag {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: #4d2015;
+            color: rgba(240, 233, 227, 0.96);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .analysis-block p {
+            margin: 0 0 18px;
+            color: #3f3430;
+            text-align: justify;
+            text-indent: 1.5em;
+        }
+
+        .analysis-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary {
+            margin-top: 36px;
+            padding: 28px 32px;
+            border-radius: var(--radius);
+            background: rgba(242, 234, 228, 0.96);
+            border-left: 6px solid #9f5e4a;
+        }
+
+        blockquote {
+            margin: 0;
+            color: #3f3330;
+            font-size: 1.05rem;
+            line-height: 1.95;
+        }
+
+        blockquote p {
+            margin: 0;
+            text-indent: 1.5em;
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                padding: 24px 18px 42px;
+            }
+
+            .hero img {
+                border-radius: 22px;
+            }
+
+            .info-panel,
+            .analysis-block,
+            .summary {
+                padding: 24px 20px;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .info-table td {
+                display: block;
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .info-table td:first-child {
+                padding-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="painting-frame">
+                <img src="心淨.png" alt="心淨 繪畫作品展示圖">
+            </div>
+            <div>
+                <h1 class="hero-title">心淨</h1>
+                <p class="hero-subtitle">作者：夏荊山 / 水墨設色紙本</p>
+            </div>
+        </section>
+
+        <section class="info-panel" aria-labelledby="info-heading">
+            <h2 id="info-heading">作品資訊</h2>
+            <table class="info-table">
+                <tr>
+                    <td>作品名：</td>
+                    <td>心淨</td>
+                </tr>
+                <tr>
+                    <td>物件類型：</td>
+                    <td>繪畫</td>
+                </tr>
+                <tr>
+                    <td>作者：</td>
+                    <td>夏荊山</td>
+                </tr>
+                <tr>
+                    <td>媒體形式：</td>
+                    <td>水墨設色紙本</td>
+                </tr>
+                <tr>
+                    <td>尺寸(cm)：</td>
+                    <td>77.5 x 59</td>
+                </tr>
+                <tr>
+                    <td>創作年代：</td>
+                    <td>2011</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="analysis" aria-labelledby="analysis-heading">
+            <h2 id="analysis-heading">深度解析</h2>
+
+            <article class="analysis-block" aria-labelledby="composition-people-label">
+                <span id="composition-people-label" class="tag">構圖與人物</span>
+                <p>畫中主角依然是我們熟悉的鍾馗，但他卸下了所有降妖的法器與威嚴的姿態。他身披灰綠色的寬鬆長袍，極其放鬆地盤坐在一塊平坦寬闊的磐石上。他一手持著小茶盞（或酒杯），身旁放著一個樸素的圓盒，眼神平和地望向前方。畫面背景完全留白，沒有多餘的景物干擾，將觀者的視線完全聚焦於人物那份悠然自得的狀態與澄澈的心境。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="style-label">
+                <span id="style-label" class="tag">風格與筆法</span>
+                <p>全作呈現出極簡而清雅的文人畫格調。夏老師以極具水分與柔和的渲染技法來表現鍾馗的衣袍，灰綠的色調傳遞出一種與世無爭的寧靜感。人物的面部刻畫生動卻不銳利，虯髯與雙帽翅在微風中顯得輕盈。身下的磐石則以淡墨皴擦，堅實而不沉重。大面積的留白不僅是空間的營造，更是「心淨」二字的視覺化呈現，展現了「無畫處皆成妙境」的藝術高度。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="meaning-label">
+                <span id="meaning-label" class="tag">寓意</span>
+                <p>畫作左上方的落款「時時心正，天天心正，自然心安，坦然喜悅」是這幅畫的核心精神。鍾馗端坐於磐石上飲茶的日常姿態，象徵著修行並非遙不可及的法門，而是落實於生活中的每一個當下。只要時刻保持心念的端正與純粹（心正），內心自然能如同那塊寬廣的磐石般安穩不動（心安），進而生發出超越外在物質的恬淡與快樂（坦然喜悅）。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="philosophy-label">
+                <span id="philosophy-label" class="tag">哲理與態度體現</span>
+                <p>夏老師在這幅名為《心淨》的作品中，將宗教的深奧哲理化為最平易近人的生活智慧。鍾馗作為傳統中對抗外在邪惡的象徵，在此刻卻向我們展示了如何降伏「內在的煩惱」。這片無邊無際的留白，象徵著褪去所有世俗紛擾後，那片清淨無染的心靈空間。</p>
+                <p>夏老師透過這幅畫溫柔地告誡世人：現代人往往向外攀求快樂，卻總是被焦慮與煩惱所困。真正的平靜與喜悅，無法透過向外爭奪來獲得，而是源自於內在的修持。當我們能夠像畫中的鍾馗一樣，放下執念，在日常的一杯茶、一頓飯中保持「心正」，我們的心靈便能擁有一塊堅實的磐石，任憑外界風吹草動，依然能安然處之。</p>
+                <p>這不僅是一幅充滿禪意的美術作品，更是夏老師到了晚年（八十有餘）對於生命境界的通透感悟。他將自己一生體悟的「安心法門」無私地寫在畫上，期盼觀畫者在凝視這幅畫的瞬間，也能被這份恬靜所感染，找到屬於自己的那份「坦然喜悅」。</p>
+            </article>
+        </section>
+
+        <section class="summary" aria-labelledby="summary-heading">
+            <h2 id="summary-heading">簡言</h2>
+            <blockquote>
+                <p>在《心淨》中，夏老師用極簡的筆墨與大片的留白，為我們開示了最深刻的快樂之道。他藉由端坐飲茶的鍾馗提醒我們：無須向外尋求安頓，只要在每一個日常中保持「心正」，內心自然會築起一座安穩的磐石；當心境澄明純淨時，生命處處皆是坦然與喜悅。</p>
+            </blockquote>
+        </section>
+    </main>
+</body>
+</html>
